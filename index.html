@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Wave Painter - Draw strokes that come alive as animated waves" />
+  <title>Wave Painter</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Landing -->
+    <div id="landing" class="screen active">
+      <div class="landing-content">
+        <div class="logo-icon">🌊</div>
+        <h1>Wave Painter</h1>
+        <p class="subtitle">Draw. Watch it dance.</p>
+        <div class="preview-gallery">
+          <canvas id="preview-canvas" width="300" height="200"></canvas>
+        </div>
+        <button id="start-btn" class="btn-primary">Start Painting</button>
+        <p class="hint">Your strokes become animated waves</p>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div id="canvas-screen" class="screen">
+      <div class="toolbar">
+        <div class="tool-group">
+          <button id="undo-btn" class="tool-btn" title="Undo">↩</button>
+          <button id="clear-btn" class="tool-btn" title="Clear">🗑</button>
+        </div>
+        <div class="tool-group wave-type">
+          <button data-wave="sine" class="tool-btn active">Sine</button>
+          <button data-wave="square" class="tool-btn">Square</button>
+          <button data-wave="triangle" class="tool-btn">Triangle</button>
+          <button data-wave="sawtooth" class="tool-btn">Saw</button>
+        </div>
+        <div class="tool-group">
+          <label class="tool-label">
+            Speed
+            <input type="range" id="speed-slider" min="0.5" max="4" step="0.1" value="1.5" />
+          </label>
+          <label class="tool-label">
+            Density
+            <input type="range" id="density-slider" min="1" max="8" step="0.5" value="3" />
+          </label>
+        </div>
+        <div class="tool-group">
+          <button id="pause-btn" class="tool-btn">⏸</button>
+        </div>
+      </div>
+      <div class="canvas-container">
+        <canvas id="paint-canvas"></canvas>
+      </div>
+      <button id="back-btn" class="btn-back">← Main Menu</button>
+    </div>
+
+    <!-- FPS -->
+    <div id="fps-monitor" class="fps-monitor">-- FPS</div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
